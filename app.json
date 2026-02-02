@@ -29,7 +29,20 @@
       "favicon": "./assets/torchbearer-dark-bg.png"
     },
     "plugins": [
-      "expo-font"
-    ]
+      "expo-font",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "kotlinVersion": "2.0.21"
+          }
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "dc700b17-e30e-4696-a16d-487619408691"
+      }
+    }
   }
 }
