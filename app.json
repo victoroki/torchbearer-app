@@ -1,0 +1,35 @@
+{
+  "expo": {
+    "name": "Torchbearer",
+    "slug": "torchbearer-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/torchbearer-dark-bg.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/torchbearer-white-bg.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#99490c"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.torchbearer.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/torchbearer-dark-bg.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.torchbearer.app"
+    },
+    "web": {
+      "favicon": "./assets/torchbearer-dark-bg.png"
+    },
+    "plugins": [
+      "expo-font"
+    ]
+  }
+}
