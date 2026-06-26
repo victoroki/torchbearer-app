@@ -27,26 +27,24 @@ api.interceptors.request.use(
                 }
             }
 
-            // 3. Handle Caching / Offline logic
+            // 3. Handle Caching / Offline logic (Network-first strategy)
             if (config.method === 'get') {
-                const cacheKey = config.url;
-                const cachedData = await cacheManager.get(cacheKey);
-
-                if (cachedData) {
-                    console.log(`📦 Cache Hit (Instant Load): ${config.url}`);
-                    // Return the cached data as a rejected promise that the response interceptor will handle
-                    return Promise.reject({
-                        isCacheHit: true,
-                        data: cachedData,
-                        config
-                    });
-                }
-
-                // If no cache and offline, we must fail
                 const netInfo = await NetInfo.fetch();
+
                 if (!netInfo.isConnected) {
+                    // Offline — fall back to cache if available
+                    const cachedData = await cacheManager.get(config.url);
+                    if (cachedData) {
+                        console.log(`📦 Offline cache hit: ${config.url}`);
+                        return Promise.reject({
+                            isCacheHit: true,
+                            data: cachedData,
+                            config
+                        });
+                    }
                     return Promise.reject(new Error('Offline and no cached data available.'));
                 }
+                // Online — proceed with network request (response interceptor will cache)
             }
             // For POST/PUT requests, queue for later sync (only if offline)
             else if (['post', 'put', 'delete', 'patch'].includes(config.method)) {
